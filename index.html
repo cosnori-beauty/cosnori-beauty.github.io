@@ -10,6 +10,7 @@ a{color:#533afd}p{color:#64748d;font-size:14px}</style>
 /* 자동 재로그인: 승인된 브라우저의 출입증을 이 고정 주소에 저장(#save) · 들어올 때 대시보드로 넘김(#sdk, 서버로 전송 안 됨) */
 (function () {
   var D = "https://duties-relevance-grad-perceived.trycloudflare.com", h = location.hash, m = h.match(/[#&]save=([^&]+)/), t = "";
+  if (/[#&]forget/.test(h)) { try { localStorage.removeItem("sd_tok"); } catch (e) {} location.replace(D + "/access"); return; }
   if (m) {
     try { localStorage.setItem("sd_tok", decodeURIComponent(m[1])); } catch (e) {}
     var b = decodeURIComponent((h.match(/[#&]back=([^&]+)/) || [])[1] || "");

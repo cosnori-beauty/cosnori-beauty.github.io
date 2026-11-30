@@ -6,6 +6,19 @@
 <meta http-equiv="refresh" content="1;url=https://duties-relevance-grad-perceived.trycloudflare.com/">
 <style>body{font-family:'Noto Sans KR',system-ui,sans-serif;background:#f6f9fc;color:#0d253d;display:grid;place-items:center;min-height:100vh;margin:0}
 a{color:#533afd}p{color:#64748d;font-size:14px}</style>
-<script>location.replace("https://duties-relevance-grad-perceived.trycloudflare.com" + (location.pathname === "/" ? "/" : location.pathname) + location.search + location.hash);</script>
+<script>
+/* 자동 재로그인: 승인된 브라우저의 출입증을 이 고정 주소에 저장(#save) · 들어올 때 대시보드로 넘김(#sdk, 서버로 전송 안 됨) */
+(function () {
+  var D = "https://duties-relevance-grad-perceived.trycloudflare.com", h = location.hash, m = h.match(/[#&]save=([^&]+)/), t = "";
+  if (m) {
+    try { localStorage.setItem("sd_tok", decodeURIComponent(m[1])); } catch (e) {}
+    var b = decodeURIComponent((h.match(/[#&]back=([^&]+)/) || [])[1] || "");
+    location.replace(b.indexOf(D + "/") === 0 ? b : D + "/"); return;
+  }
+  try { t = localStorage.getItem("sd_tok") || ""; } catch (e) {}
+  var path = (location.pathname === "/" ? "/" : location.pathname) + location.search;
+  location.replace(D + path + (t ? "#sdk=" + encodeURIComponent(t) + "&fx=" + encodeURIComponent(location.host) + (h ? "&r=" + encodeURIComponent(h) : "") : h));
+})();
+</script>
 </head><body><div style="text-align:center"><h2 style="font-weight:300">판매 대시보드로 이동 중…</h2>
 <p>자동으로 이동하지 않으면 <a href="https://duties-relevance-grad-perceived.trycloudflare.com/">여기를 누르세요</a>.</p></div></body></html>
